@@ -47,3 +47,7 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend` — verifies route rendering, shared API usage, loading/empty/error states, and accessible content; failures indicate presentation or fetch integration defects.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` — verifies Express and Mongoose TypeScript correctness; failures indicate type or module issues in the backend.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend` — verifies React TypeScript and Vite production compilation; failures indicate frontend type or bundling issues.
+
+### Manual integration smoke check
+
+Start MongoDB on port `27017`, seed the demo records with `npm run seed --prefix octofit-tracker/backend`, then run `npm run dev --prefix octofit-tracker/backend` and `npm run dev --prefix octofit-tracker/frontend -- --host 0.0.0.0` in separate terminals. Open the Vite app on port `5173` and verify activities, teams, leaderboard rankings, and workout suggestions load from the seeded API. Stop the API and reload a capability to verify the UI displays its accessible error state, then restart the API and confirm requests recover. Keep the API on port `8000` private; the browser should use Vite's `/api` proxy.
